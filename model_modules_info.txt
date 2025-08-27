@@ -1,0 +1,7624 @@
+模型模块信息
+================================================================================
+
+   1. 模块名称: root
+      类型: HunyuanVideoTransformer3DModelPackedInference
+      参数形状: 无参数
+
+   2. 模块名称: x_embedder
+      类型: HunyuanVideoPatchEmbed
+      参数形状: 无参数
+
+   3. 模块名称: x_embedder.proj
+      类型: Conv3d
+      参数信息:
+    参数 1: weight - [3072, 16, 1, 2, 2]
+    参数 2: bias - [3072]
+      总参数数量: 199,680
+
+   4. 模块名称: context_embedder
+      类型: HunyuanVideoTokenRefiner
+      参数形状: 无参数
+
+   5. 模块名称: context_embedder.time_text_embed
+      类型: CombinedTimestepTextProjEmbeddings
+      参数形状: 无参数
+
+   6. 模块名称: context_embedder.time_text_embed.time_proj
+      类型: Timesteps
+      参数形状: 无参数
+
+   7. 模块名称: context_embedder.time_text_embed.timestep_embedder
+      类型: TimestepEmbedding
+      参数形状: 无参数
+
+   8. 模块名称: context_embedder.time_text_embed.timestep_embedder.linear_1
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 256]
+    参数 2: bias - [3072]
+      总参数数量: 789,504
+
+   9. 模块名称: context_embedder.time_text_embed.timestep_embedder.act
+      类型: SiLU
+      参数形状: 无参数
+
+  10. 模块名称: context_embedder.time_text_embed.timestep_embedder.linear_2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  11. 模块名称: context_embedder.time_text_embed.text_embedder
+      类型: PixArtAlphaTextProjection
+      参数形状: 无参数
+
+  12. 模块名称: context_embedder.time_text_embed.text_embedder.linear_1
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 4096]
+    参数 2: bias - [3072]
+      总参数数量: 12,585,984
+
+  13. 模块名称: context_embedder.time_text_embed.text_embedder.act_1
+      类型: SiLU
+      参数形状: 无参数
+
+  14. 模块名称: context_embedder.time_text_embed.text_embedder.linear_2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  15. 模块名称: context_embedder.proj_in
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 4096]
+    参数 2: bias - [3072]
+      总参数数量: 12,585,984
+
+  16. 模块名称: context_embedder.token_refiner
+      类型: HunyuanVideoIndividualTokenRefiner
+      参数形状: 无参数
+
+  17. 模块名称: context_embedder.token_refiner.refiner_blocks
+      类型: ModuleList
+      参数形状: 无参数
+
+  18. 模块名称: context_embedder.token_refiner.refiner_blocks.0
+      类型: HunyuanVideoIndividualTokenRefinerBlock
+      参数形状: 无参数
+
+  19. 模块名称: context_embedder.token_refiner.refiner_blocks.0.norm1
+      类型: LayerNormFramePack
+      参数信息:
+    参数 1: weight - [3072]
+    参数 2: bias - [3072]
+      总参数数量: 6,144
+
+  20. 模块名称: context_embedder.token_refiner.refiner_blocks.0.attn
+      类型: Attention
+      参数形状: 无参数
+
+  21. 模块名称: context_embedder.token_refiner.refiner_blocks.0.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  22. 模块名称: context_embedder.token_refiner.refiner_blocks.0.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  23. 模块名称: context_embedder.token_refiner.refiner_blocks.0.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  24. 模块名称: context_embedder.token_refiner.refiner_blocks.0.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+  25. 模块名称: context_embedder.token_refiner.refiner_blocks.0.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  26. 模块名称: context_embedder.token_refiner.refiner_blocks.0.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+  27. 模块名称: context_embedder.token_refiner.refiner_blocks.0.norm2
+      类型: LayerNormFramePack
+      参数信息:
+    参数 1: weight - [3072]
+    参数 2: bias - [3072]
+      总参数数量: 6,144
+
+  28. 模块名称: context_embedder.token_refiner.refiner_blocks.0.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+  29. 模块名称: context_embedder.token_refiner.refiner_blocks.0.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+  30. 模块名称: context_embedder.token_refiner.refiner_blocks.0.ff.net.0
+      类型: LinearActivation
+      参数形状: 无参数
+
+  31. 模块名称: context_embedder.token_refiner.refiner_blocks.0.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+  32. 模块名称: context_embedder.token_refiner.refiner_blocks.0.ff.net.0.activation
+      类型: SiLU
+      参数形状: 无参数
+
+  33. 模块名称: context_embedder.token_refiner.refiner_blocks.0.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+  34. 模块名称: context_embedder.token_refiner.refiner_blocks.0.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+  35. 模块名称: context_embedder.token_refiner.refiner_blocks.0.norm_out
+      类型: HunyuanVideoAdaNorm
+      参数形状: 无参数
+
+  36. 模块名称: context_embedder.token_refiner.refiner_blocks.0.norm_out.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [6144, 3072]
+    参数 2: bias - [6144]
+      总参数数量: 18,880,512
+
+  37. 模块名称: context_embedder.token_refiner.refiner_blocks.0.norm_out.nonlinearity
+      类型: SiLU
+      参数形状: 无参数
+
+  38. 模块名称: context_embedder.token_refiner.refiner_blocks.1
+      类型: HunyuanVideoIndividualTokenRefinerBlock
+      参数形状: 无参数
+
+  39. 模块名称: context_embedder.token_refiner.refiner_blocks.1.norm1
+      类型: LayerNormFramePack
+      参数信息:
+    参数 1: weight - [3072]
+    参数 2: bias - [3072]
+      总参数数量: 6,144
+
+  40. 模块名称: context_embedder.token_refiner.refiner_blocks.1.attn
+      类型: Attention
+      参数形状: 无参数
+
+  41. 模块名称: context_embedder.token_refiner.refiner_blocks.1.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  42. 模块名称: context_embedder.token_refiner.refiner_blocks.1.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  43. 模块名称: context_embedder.token_refiner.refiner_blocks.1.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  44. 模块名称: context_embedder.token_refiner.refiner_blocks.1.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+  45. 模块名称: context_embedder.token_refiner.refiner_blocks.1.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  46. 模块名称: context_embedder.token_refiner.refiner_blocks.1.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+  47. 模块名称: context_embedder.token_refiner.refiner_blocks.1.norm2
+      类型: LayerNormFramePack
+      参数信息:
+    参数 1: weight - [3072]
+    参数 2: bias - [3072]
+      总参数数量: 6,144
+
+  48. 模块名称: context_embedder.token_refiner.refiner_blocks.1.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+  49. 模块名称: context_embedder.token_refiner.refiner_blocks.1.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+  50. 模块名称: context_embedder.token_refiner.refiner_blocks.1.ff.net.0
+      类型: LinearActivation
+      参数形状: 无参数
+
+  51. 模块名称: context_embedder.token_refiner.refiner_blocks.1.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+  52. 模块名称: context_embedder.token_refiner.refiner_blocks.1.ff.net.0.activation
+      类型: SiLU
+      参数形状: 无参数
+
+  53. 模块名称: context_embedder.token_refiner.refiner_blocks.1.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+  54. 模块名称: context_embedder.token_refiner.refiner_blocks.1.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+  55. 模块名称: context_embedder.token_refiner.refiner_blocks.1.norm_out
+      类型: HunyuanVideoAdaNorm
+      参数形状: 无参数
+
+  56. 模块名称: context_embedder.token_refiner.refiner_blocks.1.norm_out.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [6144, 3072]
+    参数 2: bias - [6144]
+      总参数数量: 18,880,512
+
+  57. 模块名称: context_embedder.token_refiner.refiner_blocks.1.norm_out.nonlinearity
+      类型: SiLU
+      参数形状: 无参数
+
+  58. 模块名称: time_text_embed
+      类型: CombinedTimestepGuidanceTextProjEmbeddings
+      参数形状: 无参数
+
+  59. 模块名称: time_text_embed.time_proj
+      类型: Timesteps
+      参数形状: 无参数
+
+  60. 模块名称: time_text_embed.timestep_embedder
+      类型: TimestepEmbedding
+      参数形状: 无参数
+
+  61. 模块名称: time_text_embed.timestep_embedder.linear_1
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 256]
+    参数 2: bias - [3072]
+      总参数数量: 789,504
+
+  62. 模块名称: time_text_embed.timestep_embedder.act
+      类型: SiLU
+      参数形状: 无参数
+
+  63. 模块名称: time_text_embed.timestep_embedder.linear_2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  64. 模块名称: time_text_embed.guidance_embedder
+      类型: TimestepEmbedding
+      参数形状: 无参数
+
+  65. 模块名称: time_text_embed.guidance_embedder.linear_1
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 256]
+    参数 2: bias - [3072]
+      总参数数量: 789,504
+
+  66. 模块名称: time_text_embed.guidance_embedder.act
+      类型: SiLU
+      参数形状: 无参数
+
+  67. 模块名称: time_text_embed.guidance_embedder.linear_2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  68. 模块名称: time_text_embed.text_embedder
+      类型: PixArtAlphaTextProjection
+      参数形状: 无参数
+
+  69. 模块名称: time_text_embed.text_embedder.linear_1
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 768]
+    参数 2: bias - [3072]
+      总参数数量: 2,362,368
+
+  70. 模块名称: time_text_embed.text_embedder.act_1
+      类型: SiLU
+      参数形状: 无参数
+
+  71. 模块名称: time_text_embed.text_embedder.linear_2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  72. 模块名称: rope
+      类型: HunyuanVideoRotaryPosEmbed
+      参数形状: 无参数
+
+  73. 模块名称: transformer_blocks
+      类型: ModuleList
+      参数形状: 无参数
+
+  74. 模块名称: transformer_blocks.0
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+  75. 模块名称: transformer_blocks.0.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+  76. 模块名称: transformer_blocks.0.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+  77. 模块名称: transformer_blocks.0.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+  78. 模块名称: transformer_blocks.0.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+  79. 模块名称: transformer_blocks.0.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+  80. 模块名称: transformer_blocks.0.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+  81. 模块名称: transformer_blocks.0.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+  82. 模块名称: transformer_blocks.0.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+  83. 模块名称: transformer_blocks.0.attn
+      类型: Attention
+      参数形状: 无参数
+
+  84. 模块名称: transformer_blocks.0.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+  85. 模块名称: transformer_blocks.0.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+  86. 模块名称: transformer_blocks.0.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  87. 模块名称: transformer_blocks.0.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  88. 模块名称: transformer_blocks.0.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  89. 模块名称: transformer_blocks.0.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  90. 模块名称: transformer_blocks.0.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  91. 模块名称: transformer_blocks.0.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  92. 模块名称: transformer_blocks.0.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+  93. 模块名称: transformer_blocks.0.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  94. 模块名称: transformer_blocks.0.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+  95. 模块名称: transformer_blocks.0.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+  96. 模块名称: transformer_blocks.0.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+  97. 模块名称: transformer_blocks.0.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+  98. 模块名称: transformer_blocks.0.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+  99. 模块名称: transformer_blocks.0.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 100. 模块名称: transformer_blocks.0.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 101. 模块名称: transformer_blocks.0.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 102. 模块名称: transformer_blocks.0.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 103. 模块名称: transformer_blocks.0.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 104. 模块名称: transformer_blocks.0.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 105. 模块名称: transformer_blocks.0.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 106. 模块名称: transformer_blocks.0.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 107. 模块名称: transformer_blocks.0.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 108. 模块名称: transformer_blocks.0.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 109. 模块名称: transformer_blocks.0.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 110. 模块名称: transformer_blocks.0.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 111. 模块名称: transformer_blocks.0.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 112. 模块名称: transformer_blocks.1
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 113. 模块名称: transformer_blocks.1.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 114. 模块名称: transformer_blocks.1.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 115. 模块名称: transformer_blocks.1.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 116. 模块名称: transformer_blocks.1.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 117. 模块名称: transformer_blocks.1.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 118. 模块名称: transformer_blocks.1.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 119. 模块名称: transformer_blocks.1.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 120. 模块名称: transformer_blocks.1.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 121. 模块名称: transformer_blocks.1.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 122. 模块名称: transformer_blocks.1.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 123. 模块名称: transformer_blocks.1.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 124. 模块名称: transformer_blocks.1.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 125. 模块名称: transformer_blocks.1.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 126. 模块名称: transformer_blocks.1.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 127. 模块名称: transformer_blocks.1.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 128. 模块名称: transformer_blocks.1.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 129. 模块名称: transformer_blocks.1.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 130. 模块名称: transformer_blocks.1.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 131. 模块名称: transformer_blocks.1.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 132. 模块名称: transformer_blocks.1.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 133. 模块名称: transformer_blocks.1.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 134. 模块名称: transformer_blocks.1.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 135. 模块名称: transformer_blocks.1.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 136. 模块名称: transformer_blocks.1.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 137. 模块名称: transformer_blocks.1.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 138. 模块名称: transformer_blocks.1.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 139. 模块名称: transformer_blocks.1.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 140. 模块名称: transformer_blocks.1.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 141. 模块名称: transformer_blocks.1.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 142. 模块名称: transformer_blocks.1.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 143. 模块名称: transformer_blocks.1.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 144. 模块名称: transformer_blocks.1.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 145. 模块名称: transformer_blocks.1.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 146. 模块名称: transformer_blocks.1.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 147. 模块名称: transformer_blocks.1.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 148. 模块名称: transformer_blocks.1.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 149. 模块名称: transformer_blocks.1.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 150. 模块名称: transformer_blocks.2
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 151. 模块名称: transformer_blocks.2.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 152. 模块名称: transformer_blocks.2.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 153. 模块名称: transformer_blocks.2.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 154. 模块名称: transformer_blocks.2.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 155. 模块名称: transformer_blocks.2.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 156. 模块名称: transformer_blocks.2.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 157. 模块名称: transformer_blocks.2.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 158. 模块名称: transformer_blocks.2.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 159. 模块名称: transformer_blocks.2.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 160. 模块名称: transformer_blocks.2.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 161. 模块名称: transformer_blocks.2.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 162. 模块名称: transformer_blocks.2.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 163. 模块名称: transformer_blocks.2.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 164. 模块名称: transformer_blocks.2.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 165. 模块名称: transformer_blocks.2.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 166. 模块名称: transformer_blocks.2.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 167. 模块名称: transformer_blocks.2.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 168. 模块名称: transformer_blocks.2.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 169. 模块名称: transformer_blocks.2.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 170. 模块名称: transformer_blocks.2.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 171. 模块名称: transformer_blocks.2.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 172. 模块名称: transformer_blocks.2.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 173. 模块名称: transformer_blocks.2.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 174. 模块名称: transformer_blocks.2.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 175. 模块名称: transformer_blocks.2.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 176. 模块名称: transformer_blocks.2.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 177. 模块名称: transformer_blocks.2.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 178. 模块名称: transformer_blocks.2.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 179. 模块名称: transformer_blocks.2.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 180. 模块名称: transformer_blocks.2.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 181. 模块名称: transformer_blocks.2.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 182. 模块名称: transformer_blocks.2.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 183. 模块名称: transformer_blocks.2.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 184. 模块名称: transformer_blocks.2.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 185. 模块名称: transformer_blocks.2.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 186. 模块名称: transformer_blocks.2.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 187. 模块名称: transformer_blocks.2.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 188. 模块名称: transformer_blocks.3
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 189. 模块名称: transformer_blocks.3.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 190. 模块名称: transformer_blocks.3.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 191. 模块名称: transformer_blocks.3.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 192. 模块名称: transformer_blocks.3.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 193. 模块名称: transformer_blocks.3.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 194. 模块名称: transformer_blocks.3.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 195. 模块名称: transformer_blocks.3.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 196. 模块名称: transformer_blocks.3.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 197. 模块名称: transformer_blocks.3.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 198. 模块名称: transformer_blocks.3.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 199. 模块名称: transformer_blocks.3.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 200. 模块名称: transformer_blocks.3.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 201. 模块名称: transformer_blocks.3.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 202. 模块名称: transformer_blocks.3.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 203. 模块名称: transformer_blocks.3.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 204. 模块名称: transformer_blocks.3.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 205. 模块名称: transformer_blocks.3.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 206. 模块名称: transformer_blocks.3.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 207. 模块名称: transformer_blocks.3.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 208. 模块名称: transformer_blocks.3.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 209. 模块名称: transformer_blocks.3.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 210. 模块名称: transformer_blocks.3.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 211. 模块名称: transformer_blocks.3.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 212. 模块名称: transformer_blocks.3.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 213. 模块名称: transformer_blocks.3.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 214. 模块名称: transformer_blocks.3.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 215. 模块名称: transformer_blocks.3.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 216. 模块名称: transformer_blocks.3.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 217. 模块名称: transformer_blocks.3.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 218. 模块名称: transformer_blocks.3.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 219. 模块名称: transformer_blocks.3.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 220. 模块名称: transformer_blocks.3.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 221. 模块名称: transformer_blocks.3.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 222. 模块名称: transformer_blocks.3.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 223. 模块名称: transformer_blocks.3.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 224. 模块名称: transformer_blocks.3.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 225. 模块名称: transformer_blocks.3.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 226. 模块名称: transformer_blocks.4
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 227. 模块名称: transformer_blocks.4.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 228. 模块名称: transformer_blocks.4.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 229. 模块名称: transformer_blocks.4.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 230. 模块名称: transformer_blocks.4.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 231. 模块名称: transformer_blocks.4.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 232. 模块名称: transformer_blocks.4.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 233. 模块名称: transformer_blocks.4.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 234. 模块名称: transformer_blocks.4.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 235. 模块名称: transformer_blocks.4.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 236. 模块名称: transformer_blocks.4.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 237. 模块名称: transformer_blocks.4.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 238. 模块名称: transformer_blocks.4.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 239. 模块名称: transformer_blocks.4.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 240. 模块名称: transformer_blocks.4.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 241. 模块名称: transformer_blocks.4.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 242. 模块名称: transformer_blocks.4.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 243. 模块名称: transformer_blocks.4.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 244. 模块名称: transformer_blocks.4.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 245. 模块名称: transformer_blocks.4.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 246. 模块名称: transformer_blocks.4.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 247. 模块名称: transformer_blocks.4.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 248. 模块名称: transformer_blocks.4.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 249. 模块名称: transformer_blocks.4.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 250. 模块名称: transformer_blocks.4.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 251. 模块名称: transformer_blocks.4.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 252. 模块名称: transformer_blocks.4.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 253. 模块名称: transformer_blocks.4.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 254. 模块名称: transformer_blocks.4.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 255. 模块名称: transformer_blocks.4.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 256. 模块名称: transformer_blocks.4.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 257. 模块名称: transformer_blocks.4.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 258. 模块名称: transformer_blocks.4.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 259. 模块名称: transformer_blocks.4.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 260. 模块名称: transformer_blocks.4.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 261. 模块名称: transformer_blocks.4.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 262. 模块名称: transformer_blocks.4.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 263. 模块名称: transformer_blocks.4.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 264. 模块名称: transformer_blocks.5
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 265. 模块名称: transformer_blocks.5.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 266. 模块名称: transformer_blocks.5.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 267. 模块名称: transformer_blocks.5.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 268. 模块名称: transformer_blocks.5.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 269. 模块名称: transformer_blocks.5.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 270. 模块名称: transformer_blocks.5.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 271. 模块名称: transformer_blocks.5.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 272. 模块名称: transformer_blocks.5.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 273. 模块名称: transformer_blocks.5.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 274. 模块名称: transformer_blocks.5.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 275. 模块名称: transformer_blocks.5.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 276. 模块名称: transformer_blocks.5.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 277. 模块名称: transformer_blocks.5.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 278. 模块名称: transformer_blocks.5.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 279. 模块名称: transformer_blocks.5.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 280. 模块名称: transformer_blocks.5.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 281. 模块名称: transformer_blocks.5.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 282. 模块名称: transformer_blocks.5.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 283. 模块名称: transformer_blocks.5.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 284. 模块名称: transformer_blocks.5.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 285. 模块名称: transformer_blocks.5.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 286. 模块名称: transformer_blocks.5.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 287. 模块名称: transformer_blocks.5.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 288. 模块名称: transformer_blocks.5.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 289. 模块名称: transformer_blocks.5.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 290. 模块名称: transformer_blocks.5.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 291. 模块名称: transformer_blocks.5.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 292. 模块名称: transformer_blocks.5.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 293. 模块名称: transformer_blocks.5.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 294. 模块名称: transformer_blocks.5.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 295. 模块名称: transformer_blocks.5.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 296. 模块名称: transformer_blocks.5.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 297. 模块名称: transformer_blocks.5.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 298. 模块名称: transformer_blocks.5.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 299. 模块名称: transformer_blocks.5.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 300. 模块名称: transformer_blocks.5.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 301. 模块名称: transformer_blocks.5.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 302. 模块名称: transformer_blocks.6
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 303. 模块名称: transformer_blocks.6.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 304. 模块名称: transformer_blocks.6.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 305. 模块名称: transformer_blocks.6.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 306. 模块名称: transformer_blocks.6.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 307. 模块名称: transformer_blocks.6.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 308. 模块名称: transformer_blocks.6.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 309. 模块名称: transformer_blocks.6.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 310. 模块名称: transformer_blocks.6.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 311. 模块名称: transformer_blocks.6.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 312. 模块名称: transformer_blocks.6.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 313. 模块名称: transformer_blocks.6.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 314. 模块名称: transformer_blocks.6.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 315. 模块名称: transformer_blocks.6.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 316. 模块名称: transformer_blocks.6.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 317. 模块名称: transformer_blocks.6.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 318. 模块名称: transformer_blocks.6.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 319. 模块名称: transformer_blocks.6.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 320. 模块名称: transformer_blocks.6.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 321. 模块名称: transformer_blocks.6.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 322. 模块名称: transformer_blocks.6.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 323. 模块名称: transformer_blocks.6.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 324. 模块名称: transformer_blocks.6.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 325. 模块名称: transformer_blocks.6.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 326. 模块名称: transformer_blocks.6.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 327. 模块名称: transformer_blocks.6.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 328. 模块名称: transformer_blocks.6.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 329. 模块名称: transformer_blocks.6.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 330. 模块名称: transformer_blocks.6.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 331. 模块名称: transformer_blocks.6.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 332. 模块名称: transformer_blocks.6.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 333. 模块名称: transformer_blocks.6.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 334. 模块名称: transformer_blocks.6.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 335. 模块名称: transformer_blocks.6.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 336. 模块名称: transformer_blocks.6.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 337. 模块名称: transformer_blocks.6.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 338. 模块名称: transformer_blocks.6.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 339. 模块名称: transformer_blocks.6.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 340. 模块名称: transformer_blocks.7
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 341. 模块名称: transformer_blocks.7.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 342. 模块名称: transformer_blocks.7.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 343. 模块名称: transformer_blocks.7.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 344. 模块名称: transformer_blocks.7.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 345. 模块名称: transformer_blocks.7.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 346. 模块名称: transformer_blocks.7.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 347. 模块名称: transformer_blocks.7.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 348. 模块名称: transformer_blocks.7.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 349. 模块名称: transformer_blocks.7.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 350. 模块名称: transformer_blocks.7.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 351. 模块名称: transformer_blocks.7.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 352. 模块名称: transformer_blocks.7.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 353. 模块名称: transformer_blocks.7.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 354. 模块名称: transformer_blocks.7.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 355. 模块名称: transformer_blocks.7.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 356. 模块名称: transformer_blocks.7.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 357. 模块名称: transformer_blocks.7.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 358. 模块名称: transformer_blocks.7.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 359. 模块名称: transformer_blocks.7.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 360. 模块名称: transformer_blocks.7.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 361. 模块名称: transformer_blocks.7.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 362. 模块名称: transformer_blocks.7.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 363. 模块名称: transformer_blocks.7.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 364. 模块名称: transformer_blocks.7.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 365. 模块名称: transformer_blocks.7.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 366. 模块名称: transformer_blocks.7.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 367. 模块名称: transformer_blocks.7.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 368. 模块名称: transformer_blocks.7.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 369. 模块名称: transformer_blocks.7.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 370. 模块名称: transformer_blocks.7.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 371. 模块名称: transformer_blocks.7.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 372. 模块名称: transformer_blocks.7.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 373. 模块名称: transformer_blocks.7.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 374. 模块名称: transformer_blocks.7.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 375. 模块名称: transformer_blocks.7.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 376. 模块名称: transformer_blocks.7.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 377. 模块名称: transformer_blocks.7.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 378. 模块名称: transformer_blocks.8
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 379. 模块名称: transformer_blocks.8.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 380. 模块名称: transformer_blocks.8.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 381. 模块名称: transformer_blocks.8.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 382. 模块名称: transformer_blocks.8.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 383. 模块名称: transformer_blocks.8.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 384. 模块名称: transformer_blocks.8.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 385. 模块名称: transformer_blocks.8.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 386. 模块名称: transformer_blocks.8.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 387. 模块名称: transformer_blocks.8.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 388. 模块名称: transformer_blocks.8.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 389. 模块名称: transformer_blocks.8.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 390. 模块名称: transformer_blocks.8.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 391. 模块名称: transformer_blocks.8.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 392. 模块名称: transformer_blocks.8.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 393. 模块名称: transformer_blocks.8.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 394. 模块名称: transformer_blocks.8.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 395. 模块名称: transformer_blocks.8.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 396. 模块名称: transformer_blocks.8.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 397. 模块名称: transformer_blocks.8.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 398. 模块名称: transformer_blocks.8.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 399. 模块名称: transformer_blocks.8.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 400. 模块名称: transformer_blocks.8.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 401. 模块名称: transformer_blocks.8.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 402. 模块名称: transformer_blocks.8.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 403. 模块名称: transformer_blocks.8.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 404. 模块名称: transformer_blocks.8.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 405. 模块名称: transformer_blocks.8.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 406. 模块名称: transformer_blocks.8.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 407. 模块名称: transformer_blocks.8.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 408. 模块名称: transformer_blocks.8.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 409. 模块名称: transformer_blocks.8.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 410. 模块名称: transformer_blocks.8.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 411. 模块名称: transformer_blocks.8.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 412. 模块名称: transformer_blocks.8.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 413. 模块名称: transformer_blocks.8.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 414. 模块名称: transformer_blocks.8.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 415. 模块名称: transformer_blocks.8.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 416. 模块名称: transformer_blocks.9
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 417. 模块名称: transformer_blocks.9.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 418. 模块名称: transformer_blocks.9.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 419. 模块名称: transformer_blocks.9.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 420. 模块名称: transformer_blocks.9.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 421. 模块名称: transformer_blocks.9.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 422. 模块名称: transformer_blocks.9.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 423. 模块名称: transformer_blocks.9.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 424. 模块名称: transformer_blocks.9.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 425. 模块名称: transformer_blocks.9.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 426. 模块名称: transformer_blocks.9.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 427. 模块名称: transformer_blocks.9.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 428. 模块名称: transformer_blocks.9.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 429. 模块名称: transformer_blocks.9.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 430. 模块名称: transformer_blocks.9.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 431. 模块名称: transformer_blocks.9.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 432. 模块名称: transformer_blocks.9.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 433. 模块名称: transformer_blocks.9.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 434. 模块名称: transformer_blocks.9.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 435. 模块名称: transformer_blocks.9.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 436. 模块名称: transformer_blocks.9.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 437. 模块名称: transformer_blocks.9.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 438. 模块名称: transformer_blocks.9.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 439. 模块名称: transformer_blocks.9.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 440. 模块名称: transformer_blocks.9.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 441. 模块名称: transformer_blocks.9.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 442. 模块名称: transformer_blocks.9.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 443. 模块名称: transformer_blocks.9.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 444. 模块名称: transformer_blocks.9.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 445. 模块名称: transformer_blocks.9.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 446. 模块名称: transformer_blocks.9.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 447. 模块名称: transformer_blocks.9.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 448. 模块名称: transformer_blocks.9.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 449. 模块名称: transformer_blocks.9.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 450. 模块名称: transformer_blocks.9.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 451. 模块名称: transformer_blocks.9.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 452. 模块名称: transformer_blocks.9.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 453. 模块名称: transformer_blocks.9.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 454. 模块名称: transformer_blocks.10
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 455. 模块名称: transformer_blocks.10.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 456. 模块名称: transformer_blocks.10.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 457. 模块名称: transformer_blocks.10.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 458. 模块名称: transformer_blocks.10.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 459. 模块名称: transformer_blocks.10.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 460. 模块名称: transformer_blocks.10.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 461. 模块名称: transformer_blocks.10.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 462. 模块名称: transformer_blocks.10.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 463. 模块名称: transformer_blocks.10.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 464. 模块名称: transformer_blocks.10.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 465. 模块名称: transformer_blocks.10.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 466. 模块名称: transformer_blocks.10.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 467. 模块名称: transformer_blocks.10.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 468. 模块名称: transformer_blocks.10.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 469. 模块名称: transformer_blocks.10.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 470. 模块名称: transformer_blocks.10.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 471. 模块名称: transformer_blocks.10.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 472. 模块名称: transformer_blocks.10.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 473. 模块名称: transformer_blocks.10.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 474. 模块名称: transformer_blocks.10.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 475. 模块名称: transformer_blocks.10.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 476. 模块名称: transformer_blocks.10.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 477. 模块名称: transformer_blocks.10.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 478. 模块名称: transformer_blocks.10.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 479. 模块名称: transformer_blocks.10.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 480. 模块名称: transformer_blocks.10.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 481. 模块名称: transformer_blocks.10.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 482. 模块名称: transformer_blocks.10.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 483. 模块名称: transformer_blocks.10.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 484. 模块名称: transformer_blocks.10.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 485. 模块名称: transformer_blocks.10.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 486. 模块名称: transformer_blocks.10.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 487. 模块名称: transformer_blocks.10.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 488. 模块名称: transformer_blocks.10.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 489. 模块名称: transformer_blocks.10.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 490. 模块名称: transformer_blocks.10.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 491. 模块名称: transformer_blocks.10.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 492. 模块名称: transformer_blocks.11
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 493. 模块名称: transformer_blocks.11.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 494. 模块名称: transformer_blocks.11.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 495. 模块名称: transformer_blocks.11.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 496. 模块名称: transformer_blocks.11.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 497. 模块名称: transformer_blocks.11.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 498. 模块名称: transformer_blocks.11.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 499. 模块名称: transformer_blocks.11.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 500. 模块名称: transformer_blocks.11.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 501. 模块名称: transformer_blocks.11.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 502. 模块名称: transformer_blocks.11.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 503. 模块名称: transformer_blocks.11.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 504. 模块名称: transformer_blocks.11.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 505. 模块名称: transformer_blocks.11.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 506. 模块名称: transformer_blocks.11.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 507. 模块名称: transformer_blocks.11.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 508. 模块名称: transformer_blocks.11.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 509. 模块名称: transformer_blocks.11.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 510. 模块名称: transformer_blocks.11.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 511. 模块名称: transformer_blocks.11.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 512. 模块名称: transformer_blocks.11.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 513. 模块名称: transformer_blocks.11.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 514. 模块名称: transformer_blocks.11.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 515. 模块名称: transformer_blocks.11.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 516. 模块名称: transformer_blocks.11.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 517. 模块名称: transformer_blocks.11.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 518. 模块名称: transformer_blocks.11.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 519. 模块名称: transformer_blocks.11.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 520. 模块名称: transformer_blocks.11.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 521. 模块名称: transformer_blocks.11.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 522. 模块名称: transformer_blocks.11.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 523. 模块名称: transformer_blocks.11.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 524. 模块名称: transformer_blocks.11.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 525. 模块名称: transformer_blocks.11.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 526. 模块名称: transformer_blocks.11.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 527. 模块名称: transformer_blocks.11.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 528. 模块名称: transformer_blocks.11.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 529. 模块名称: transformer_blocks.11.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 530. 模块名称: transformer_blocks.12
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 531. 模块名称: transformer_blocks.12.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 532. 模块名称: transformer_blocks.12.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 533. 模块名称: transformer_blocks.12.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 534. 模块名称: transformer_blocks.12.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 535. 模块名称: transformer_blocks.12.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 536. 模块名称: transformer_blocks.12.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 537. 模块名称: transformer_blocks.12.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 538. 模块名称: transformer_blocks.12.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 539. 模块名称: transformer_blocks.12.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 540. 模块名称: transformer_blocks.12.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 541. 模块名称: transformer_blocks.12.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 542. 模块名称: transformer_blocks.12.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 543. 模块名称: transformer_blocks.12.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 544. 模块名称: transformer_blocks.12.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 545. 模块名称: transformer_blocks.12.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 546. 模块名称: transformer_blocks.12.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 547. 模块名称: transformer_blocks.12.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 548. 模块名称: transformer_blocks.12.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 549. 模块名称: transformer_blocks.12.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 550. 模块名称: transformer_blocks.12.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 551. 模块名称: transformer_blocks.12.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 552. 模块名称: transformer_blocks.12.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 553. 模块名称: transformer_blocks.12.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 554. 模块名称: transformer_blocks.12.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 555. 模块名称: transformer_blocks.12.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 556. 模块名称: transformer_blocks.12.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 557. 模块名称: transformer_blocks.12.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 558. 模块名称: transformer_blocks.12.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 559. 模块名称: transformer_blocks.12.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 560. 模块名称: transformer_blocks.12.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 561. 模块名称: transformer_blocks.12.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 562. 模块名称: transformer_blocks.12.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 563. 模块名称: transformer_blocks.12.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 564. 模块名称: transformer_blocks.12.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 565. 模块名称: transformer_blocks.12.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 566. 模块名称: transformer_blocks.12.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 567. 模块名称: transformer_blocks.12.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 568. 模块名称: transformer_blocks.13
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 569. 模块名称: transformer_blocks.13.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 570. 模块名称: transformer_blocks.13.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 571. 模块名称: transformer_blocks.13.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 572. 模块名称: transformer_blocks.13.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 573. 模块名称: transformer_blocks.13.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 574. 模块名称: transformer_blocks.13.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 575. 模块名称: transformer_blocks.13.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 576. 模块名称: transformer_blocks.13.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 577. 模块名称: transformer_blocks.13.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 578. 模块名称: transformer_blocks.13.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 579. 模块名称: transformer_blocks.13.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 580. 模块名称: transformer_blocks.13.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 581. 模块名称: transformer_blocks.13.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 582. 模块名称: transformer_blocks.13.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 583. 模块名称: transformer_blocks.13.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 584. 模块名称: transformer_blocks.13.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 585. 模块名称: transformer_blocks.13.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 586. 模块名称: transformer_blocks.13.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 587. 模块名称: transformer_blocks.13.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 588. 模块名称: transformer_blocks.13.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 589. 模块名称: transformer_blocks.13.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 590. 模块名称: transformer_blocks.13.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 591. 模块名称: transformer_blocks.13.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 592. 模块名称: transformer_blocks.13.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 593. 模块名称: transformer_blocks.13.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 594. 模块名称: transformer_blocks.13.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 595. 模块名称: transformer_blocks.13.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 596. 模块名称: transformer_blocks.13.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 597. 模块名称: transformer_blocks.13.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 598. 模块名称: transformer_blocks.13.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 599. 模块名称: transformer_blocks.13.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 600. 模块名称: transformer_blocks.13.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 601. 模块名称: transformer_blocks.13.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 602. 模块名称: transformer_blocks.13.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 603. 模块名称: transformer_blocks.13.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 604. 模块名称: transformer_blocks.13.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 605. 模块名称: transformer_blocks.13.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 606. 模块名称: transformer_blocks.14
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 607. 模块名称: transformer_blocks.14.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 608. 模块名称: transformer_blocks.14.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 609. 模块名称: transformer_blocks.14.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 610. 模块名称: transformer_blocks.14.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 611. 模块名称: transformer_blocks.14.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 612. 模块名称: transformer_blocks.14.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 613. 模块名称: transformer_blocks.14.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 614. 模块名称: transformer_blocks.14.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 615. 模块名称: transformer_blocks.14.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 616. 模块名称: transformer_blocks.14.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 617. 模块名称: transformer_blocks.14.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 618. 模块名称: transformer_blocks.14.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 619. 模块名称: transformer_blocks.14.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 620. 模块名称: transformer_blocks.14.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 621. 模块名称: transformer_blocks.14.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 622. 模块名称: transformer_blocks.14.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 623. 模块名称: transformer_blocks.14.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 624. 模块名称: transformer_blocks.14.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 625. 模块名称: transformer_blocks.14.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 626. 模块名称: transformer_blocks.14.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 627. 模块名称: transformer_blocks.14.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 628. 模块名称: transformer_blocks.14.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 629. 模块名称: transformer_blocks.14.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 630. 模块名称: transformer_blocks.14.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 631. 模块名称: transformer_blocks.14.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 632. 模块名称: transformer_blocks.14.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 633. 模块名称: transformer_blocks.14.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 634. 模块名称: transformer_blocks.14.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 635. 模块名称: transformer_blocks.14.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 636. 模块名称: transformer_blocks.14.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 637. 模块名称: transformer_blocks.14.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 638. 模块名称: transformer_blocks.14.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 639. 模块名称: transformer_blocks.14.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 640. 模块名称: transformer_blocks.14.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 641. 模块名称: transformer_blocks.14.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 642. 模块名称: transformer_blocks.14.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 643. 模块名称: transformer_blocks.14.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 644. 模块名称: transformer_blocks.15
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 645. 模块名称: transformer_blocks.15.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 646. 模块名称: transformer_blocks.15.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 647. 模块名称: transformer_blocks.15.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 648. 模块名称: transformer_blocks.15.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 649. 模块名称: transformer_blocks.15.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 650. 模块名称: transformer_blocks.15.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 651. 模块名称: transformer_blocks.15.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 652. 模块名称: transformer_blocks.15.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 653. 模块名称: transformer_blocks.15.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 654. 模块名称: transformer_blocks.15.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 655. 模块名称: transformer_blocks.15.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 656. 模块名称: transformer_blocks.15.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 657. 模块名称: transformer_blocks.15.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 658. 模块名称: transformer_blocks.15.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 659. 模块名称: transformer_blocks.15.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 660. 模块名称: transformer_blocks.15.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 661. 模块名称: transformer_blocks.15.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 662. 模块名称: transformer_blocks.15.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 663. 模块名称: transformer_blocks.15.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 664. 模块名称: transformer_blocks.15.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 665. 模块名称: transformer_blocks.15.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 666. 模块名称: transformer_blocks.15.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 667. 模块名称: transformer_blocks.15.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 668. 模块名称: transformer_blocks.15.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 669. 模块名称: transformer_blocks.15.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 670. 模块名称: transformer_blocks.15.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 671. 模块名称: transformer_blocks.15.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 672. 模块名称: transformer_blocks.15.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 673. 模块名称: transformer_blocks.15.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 674. 模块名称: transformer_blocks.15.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 675. 模块名称: transformer_blocks.15.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 676. 模块名称: transformer_blocks.15.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 677. 模块名称: transformer_blocks.15.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 678. 模块名称: transformer_blocks.15.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 679. 模块名称: transformer_blocks.15.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 680. 模块名称: transformer_blocks.15.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 681. 模块名称: transformer_blocks.15.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 682. 模块名称: transformer_blocks.16
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 683. 模块名称: transformer_blocks.16.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 684. 模块名称: transformer_blocks.16.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 685. 模块名称: transformer_blocks.16.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 686. 模块名称: transformer_blocks.16.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 687. 模块名称: transformer_blocks.16.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 688. 模块名称: transformer_blocks.16.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 689. 模块名称: transformer_blocks.16.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 690. 模块名称: transformer_blocks.16.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 691. 模块名称: transformer_blocks.16.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 692. 模块名称: transformer_blocks.16.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 693. 模块名称: transformer_blocks.16.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 694. 模块名称: transformer_blocks.16.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 695. 模块名称: transformer_blocks.16.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 696. 模块名称: transformer_blocks.16.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 697. 模块名称: transformer_blocks.16.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 698. 模块名称: transformer_blocks.16.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 699. 模块名称: transformer_blocks.16.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 700. 模块名称: transformer_blocks.16.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 701. 模块名称: transformer_blocks.16.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 702. 模块名称: transformer_blocks.16.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 703. 模块名称: transformer_blocks.16.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 704. 模块名称: transformer_blocks.16.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 705. 模块名称: transformer_blocks.16.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 706. 模块名称: transformer_blocks.16.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 707. 模块名称: transformer_blocks.16.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 708. 模块名称: transformer_blocks.16.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 709. 模块名称: transformer_blocks.16.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 710. 模块名称: transformer_blocks.16.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 711. 模块名称: transformer_blocks.16.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 712. 模块名称: transformer_blocks.16.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 713. 模块名称: transformer_blocks.16.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 714. 模块名称: transformer_blocks.16.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 715. 模块名称: transformer_blocks.16.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 716. 模块名称: transformer_blocks.16.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 717. 模块名称: transformer_blocks.16.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 718. 模块名称: transformer_blocks.16.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 719. 模块名称: transformer_blocks.16.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 720. 模块名称: transformer_blocks.17
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 721. 模块名称: transformer_blocks.17.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 722. 模块名称: transformer_blocks.17.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 723. 模块名称: transformer_blocks.17.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 724. 模块名称: transformer_blocks.17.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 725. 模块名称: transformer_blocks.17.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 726. 模块名称: transformer_blocks.17.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 727. 模块名称: transformer_blocks.17.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 728. 模块名称: transformer_blocks.17.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 729. 模块名称: transformer_blocks.17.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 730. 模块名称: transformer_blocks.17.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 731. 模块名称: transformer_blocks.17.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 732. 模块名称: transformer_blocks.17.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 733. 模块名称: transformer_blocks.17.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 734. 模块名称: transformer_blocks.17.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 735. 模块名称: transformer_blocks.17.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 736. 模块名称: transformer_blocks.17.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 737. 模块名称: transformer_blocks.17.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 738. 模块名称: transformer_blocks.17.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 739. 模块名称: transformer_blocks.17.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 740. 模块名称: transformer_blocks.17.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 741. 模块名称: transformer_blocks.17.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 742. 模块名称: transformer_blocks.17.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 743. 模块名称: transformer_blocks.17.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 744. 模块名称: transformer_blocks.17.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 745. 模块名称: transformer_blocks.17.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 746. 模块名称: transformer_blocks.17.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 747. 模块名称: transformer_blocks.17.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 748. 模块名称: transformer_blocks.17.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 749. 模块名称: transformer_blocks.17.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 750. 模块名称: transformer_blocks.17.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 751. 模块名称: transformer_blocks.17.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 752. 模块名称: transformer_blocks.17.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 753. 模块名称: transformer_blocks.17.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 754. 模块名称: transformer_blocks.17.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 755. 模块名称: transformer_blocks.17.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 756. 模块名称: transformer_blocks.17.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 757. 模块名称: transformer_blocks.17.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 758. 模块名称: transformer_blocks.18
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 759. 模块名称: transformer_blocks.18.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 760. 模块名称: transformer_blocks.18.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 761. 模块名称: transformer_blocks.18.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 762. 模块名称: transformer_blocks.18.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 763. 模块名称: transformer_blocks.18.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 764. 模块名称: transformer_blocks.18.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 765. 模块名称: transformer_blocks.18.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 766. 模块名称: transformer_blocks.18.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 767. 模块名称: transformer_blocks.18.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 768. 模块名称: transformer_blocks.18.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 769. 模块名称: transformer_blocks.18.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 770. 模块名称: transformer_blocks.18.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 771. 模块名称: transformer_blocks.18.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 772. 模块名称: transformer_blocks.18.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 773. 模块名称: transformer_blocks.18.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 774. 模块名称: transformer_blocks.18.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 775. 模块名称: transformer_blocks.18.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 776. 模块名称: transformer_blocks.18.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 777. 模块名称: transformer_blocks.18.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 778. 模块名称: transformer_blocks.18.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 779. 模块名称: transformer_blocks.18.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 780. 模块名称: transformer_blocks.18.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 781. 模块名称: transformer_blocks.18.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 782. 模块名称: transformer_blocks.18.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 783. 模块名称: transformer_blocks.18.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 784. 模块名称: transformer_blocks.18.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 785. 模块名称: transformer_blocks.18.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 786. 模块名称: transformer_blocks.18.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 787. 模块名称: transformer_blocks.18.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 788. 模块名称: transformer_blocks.18.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 789. 模块名称: transformer_blocks.18.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 790. 模块名称: transformer_blocks.18.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 791. 模块名称: transformer_blocks.18.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 792. 模块名称: transformer_blocks.18.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 793. 模块名称: transformer_blocks.18.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 794. 模块名称: transformer_blocks.18.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 795. 模块名称: transformer_blocks.18.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 796. 模块名称: transformer_blocks.19
+      类型: HunyuanVideoTransformerBlock
+      参数形状: 无参数
+
+ 797. 模块名称: transformer_blocks.19.norm1
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 798. 模块名称: transformer_blocks.19.norm1.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 799. 模块名称: transformer_blocks.19.norm1.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 800. 模块名称: transformer_blocks.19.norm1.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 801. 模块名称: transformer_blocks.19.norm1_context
+      类型: AdaLayerNormZero
+      参数形状: 无参数
+
+ 802. 模块名称: transformer_blocks.19.norm1_context.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 803. 模块名称: transformer_blocks.19.norm1_context.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [18432, 3072]
+    参数 2: bias - [18432]
+      总参数数量: 56,641,536
+
+ 804. 模块名称: transformer_blocks.19.norm1_context.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 805. 模块名称: transformer_blocks.19.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 806. 模块名称: transformer_blocks.19.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 807. 模块名称: transformer_blocks.19.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 808. 模块名称: transformer_blocks.19.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 809. 模块名称: transformer_blocks.19.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 810. 模块名称: transformer_blocks.19.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 811. 模块名称: transformer_blocks.19.attn.add_k_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 812. 模块名称: transformer_blocks.19.attn.add_v_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 813. 模块名称: transformer_blocks.19.attn.add_q_proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 814. 模块名称: transformer_blocks.19.attn.to_out
+      类型: ModuleList
+      参数形状: 无参数
+
+ 815. 模块名称: transformer_blocks.19.attn.to_out.0
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 816. 模块名称: transformer_blocks.19.attn.to_out.1
+      类型: Identity
+      参数形状: 无参数
+
+ 817. 模块名称: transformer_blocks.19.attn.to_add_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 818. 模块名称: transformer_blocks.19.attn.norm_added_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 819. 模块名称: transformer_blocks.19.attn.norm_added_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 820. 模块名称: transformer_blocks.19.norm2
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 821. 模块名称: transformer_blocks.19.ff
+      类型: FeedForward
+      参数形状: 无参数
+
+ 822. 模块名称: transformer_blocks.19.ff.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 823. 模块名称: transformer_blocks.19.ff.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 824. 模块名称: transformer_blocks.19.ff.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 825. 模块名称: transformer_blocks.19.ff.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 826. 模块名称: transformer_blocks.19.ff.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 827. 模块名称: transformer_blocks.19.norm2_context
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 828. 模块名称: transformer_blocks.19.ff_context
+      类型: FeedForward
+      参数形状: 无参数
+
+ 829. 模块名称: transformer_blocks.19.ff_context.net
+      类型: ModuleList
+      参数形状: 无参数
+
+ 830. 模块名称: transformer_blocks.19.ff_context.net.0
+      类型: GELU
+      参数形状: 无参数
+
+ 831. 模块名称: transformer_blocks.19.ff_context.net.0.proj
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 832. 模块名称: transformer_blocks.19.ff_context.net.1
+      类型: Dropout
+      参数形状: 无参数
+
+ 833. 模块名称: transformer_blocks.19.ff_context.net.2
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 12288]
+    参数 2: bias - [3072]
+      总参数数量: 37,751,808
+
+ 834. 模块名称: single_transformer_blocks
+      类型: ModuleList
+      参数形状: 无参数
+
+ 835. 模块名称: single_transformer_blocks.0
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 836. 模块名称: single_transformer_blocks.0.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 837. 模块名称: single_transformer_blocks.0.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 838. 模块名称: single_transformer_blocks.0.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 839. 模块名称: single_transformer_blocks.0.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 840. 模块名称: single_transformer_blocks.0.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 841. 模块名称: single_transformer_blocks.0.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 842. 模块名称: single_transformer_blocks.0.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 843. 模块名称: single_transformer_blocks.0.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 844. 模块名称: single_transformer_blocks.0.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 845. 模块名称: single_transformer_blocks.0.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 846. 模块名称: single_transformer_blocks.0.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 847. 模块名称: single_transformer_blocks.0.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 848. 模块名称: single_transformer_blocks.0.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 849. 模块名称: single_transformer_blocks.1
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 850. 模块名称: single_transformer_blocks.1.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 851. 模块名称: single_transformer_blocks.1.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 852. 模块名称: single_transformer_blocks.1.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 853. 模块名称: single_transformer_blocks.1.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 854. 模块名称: single_transformer_blocks.1.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 855. 模块名称: single_transformer_blocks.1.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 856. 模块名称: single_transformer_blocks.1.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 857. 模块名称: single_transformer_blocks.1.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 858. 模块名称: single_transformer_blocks.1.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 859. 模块名称: single_transformer_blocks.1.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 860. 模块名称: single_transformer_blocks.1.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 861. 模块名称: single_transformer_blocks.1.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 862. 模块名称: single_transformer_blocks.1.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 863. 模块名称: single_transformer_blocks.2
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 864. 模块名称: single_transformer_blocks.2.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 865. 模块名称: single_transformer_blocks.2.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 866. 模块名称: single_transformer_blocks.2.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 867. 模块名称: single_transformer_blocks.2.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 868. 模块名称: single_transformer_blocks.2.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 869. 模块名称: single_transformer_blocks.2.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 870. 模块名称: single_transformer_blocks.2.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 871. 模块名称: single_transformer_blocks.2.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 872. 模块名称: single_transformer_blocks.2.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 873. 模块名称: single_transformer_blocks.2.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 874. 模块名称: single_transformer_blocks.2.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 875. 模块名称: single_transformer_blocks.2.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 876. 模块名称: single_transformer_blocks.2.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 877. 模块名称: single_transformer_blocks.3
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 878. 模块名称: single_transformer_blocks.3.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 879. 模块名称: single_transformer_blocks.3.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 880. 模块名称: single_transformer_blocks.3.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 881. 模块名称: single_transformer_blocks.3.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 882. 模块名称: single_transformer_blocks.3.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 883. 模块名称: single_transformer_blocks.3.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 884. 模块名称: single_transformer_blocks.3.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 885. 模块名称: single_transformer_blocks.3.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 886. 模块名称: single_transformer_blocks.3.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 887. 模块名称: single_transformer_blocks.3.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 888. 模块名称: single_transformer_blocks.3.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 889. 模块名称: single_transformer_blocks.3.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 890. 模块名称: single_transformer_blocks.3.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 891. 模块名称: single_transformer_blocks.4
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 892. 模块名称: single_transformer_blocks.4.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 893. 模块名称: single_transformer_blocks.4.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 894. 模块名称: single_transformer_blocks.4.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 895. 模块名称: single_transformer_blocks.4.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 896. 模块名称: single_transformer_blocks.4.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 897. 模块名称: single_transformer_blocks.4.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 898. 模块名称: single_transformer_blocks.4.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 899. 模块名称: single_transformer_blocks.4.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 900. 模块名称: single_transformer_blocks.4.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 901. 模块名称: single_transformer_blocks.4.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 902. 模块名称: single_transformer_blocks.4.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 903. 模块名称: single_transformer_blocks.4.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 904. 模块名称: single_transformer_blocks.4.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 905. 模块名称: single_transformer_blocks.5
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 906. 模块名称: single_transformer_blocks.5.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 907. 模块名称: single_transformer_blocks.5.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 908. 模块名称: single_transformer_blocks.5.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 909. 模块名称: single_transformer_blocks.5.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 910. 模块名称: single_transformer_blocks.5.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 911. 模块名称: single_transformer_blocks.5.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 912. 模块名称: single_transformer_blocks.5.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 913. 模块名称: single_transformer_blocks.5.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 914. 模块名称: single_transformer_blocks.5.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 915. 模块名称: single_transformer_blocks.5.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 916. 模块名称: single_transformer_blocks.5.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 917. 模块名称: single_transformer_blocks.5.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 918. 模块名称: single_transformer_blocks.5.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 919. 模块名称: single_transformer_blocks.6
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 920. 模块名称: single_transformer_blocks.6.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 921. 模块名称: single_transformer_blocks.6.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 922. 模块名称: single_transformer_blocks.6.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 923. 模块名称: single_transformer_blocks.6.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 924. 模块名称: single_transformer_blocks.6.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 925. 模块名称: single_transformer_blocks.6.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 926. 模块名称: single_transformer_blocks.6.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 927. 模块名称: single_transformer_blocks.6.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 928. 模块名称: single_transformer_blocks.6.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 929. 模块名称: single_transformer_blocks.6.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 930. 模块名称: single_transformer_blocks.6.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 931. 模块名称: single_transformer_blocks.6.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 932. 模块名称: single_transformer_blocks.6.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 933. 模块名称: single_transformer_blocks.7
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 934. 模块名称: single_transformer_blocks.7.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 935. 模块名称: single_transformer_blocks.7.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 936. 模块名称: single_transformer_blocks.7.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 937. 模块名称: single_transformer_blocks.7.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 938. 模块名称: single_transformer_blocks.7.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 939. 模块名称: single_transformer_blocks.7.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 940. 模块名称: single_transformer_blocks.7.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 941. 模块名称: single_transformer_blocks.7.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 942. 模块名称: single_transformer_blocks.7.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 943. 模块名称: single_transformer_blocks.7.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 944. 模块名称: single_transformer_blocks.7.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 945. 模块名称: single_transformer_blocks.7.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 946. 模块名称: single_transformer_blocks.7.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 947. 模块名称: single_transformer_blocks.8
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 948. 模块名称: single_transformer_blocks.8.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 949. 模块名称: single_transformer_blocks.8.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 950. 模块名称: single_transformer_blocks.8.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 951. 模块名称: single_transformer_blocks.8.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 952. 模块名称: single_transformer_blocks.8.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 953. 模块名称: single_transformer_blocks.8.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 954. 模块名称: single_transformer_blocks.8.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 955. 模块名称: single_transformer_blocks.8.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 956. 模块名称: single_transformer_blocks.8.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 957. 模块名称: single_transformer_blocks.8.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 958. 模块名称: single_transformer_blocks.8.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 959. 模块名称: single_transformer_blocks.8.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 960. 模块名称: single_transformer_blocks.8.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 961. 模块名称: single_transformer_blocks.9
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 962. 模块名称: single_transformer_blocks.9.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 963. 模块名称: single_transformer_blocks.9.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 964. 模块名称: single_transformer_blocks.9.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 965. 模块名称: single_transformer_blocks.9.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 966. 模块名称: single_transformer_blocks.9.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 967. 模块名称: single_transformer_blocks.9.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 968. 模块名称: single_transformer_blocks.9.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 969. 模块名称: single_transformer_blocks.9.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 970. 模块名称: single_transformer_blocks.9.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 971. 模块名称: single_transformer_blocks.9.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 972. 模块名称: single_transformer_blocks.9.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 973. 模块名称: single_transformer_blocks.9.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 974. 模块名称: single_transformer_blocks.9.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 975. 模块名称: single_transformer_blocks.10
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 976. 模块名称: single_transformer_blocks.10.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 977. 模块名称: single_transformer_blocks.10.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 978. 模块名称: single_transformer_blocks.10.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 979. 模块名称: single_transformer_blocks.10.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 980. 模块名称: single_transformer_blocks.10.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 981. 模块名称: single_transformer_blocks.10.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 982. 模块名称: single_transformer_blocks.10.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 983. 模块名称: single_transformer_blocks.10.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 984. 模块名称: single_transformer_blocks.10.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 985. 模块名称: single_transformer_blocks.10.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+ 986. 模块名称: single_transformer_blocks.10.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+ 987. 模块名称: single_transformer_blocks.10.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+ 988. 模块名称: single_transformer_blocks.10.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+ 989. 模块名称: single_transformer_blocks.11
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+ 990. 模块名称: single_transformer_blocks.11.attn
+      类型: Attention
+      参数形状: 无参数
+
+ 991. 模块名称: single_transformer_blocks.11.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 992. 模块名称: single_transformer_blocks.11.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+ 993. 模块名称: single_transformer_blocks.11.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 994. 模块名称: single_transformer_blocks.11.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 995. 模块名称: single_transformer_blocks.11.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+ 996. 模块名称: single_transformer_blocks.11.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+ 997. 模块名称: single_transformer_blocks.11.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+ 998. 模块名称: single_transformer_blocks.11.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+ 999. 模块名称: single_transformer_blocks.11.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1000. 模块名称: single_transformer_blocks.11.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1001. 模块名称: single_transformer_blocks.11.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1002. 模块名称: single_transformer_blocks.11.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1003. 模块名称: single_transformer_blocks.12
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1004. 模块名称: single_transformer_blocks.12.attn
+      类型: Attention
+      参数形状: 无参数
+
+1005. 模块名称: single_transformer_blocks.12.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1006. 模块名称: single_transformer_blocks.12.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1007. 模块名称: single_transformer_blocks.12.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1008. 模块名称: single_transformer_blocks.12.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1009. 模块名称: single_transformer_blocks.12.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1010. 模块名称: single_transformer_blocks.12.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1011. 模块名称: single_transformer_blocks.12.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1012. 模块名称: single_transformer_blocks.12.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1013. 模块名称: single_transformer_blocks.12.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1014. 模块名称: single_transformer_blocks.12.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1015. 模块名称: single_transformer_blocks.12.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1016. 模块名称: single_transformer_blocks.12.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1017. 模块名称: single_transformer_blocks.13
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1018. 模块名称: single_transformer_blocks.13.attn
+      类型: Attention
+      参数形状: 无参数
+
+1019. 模块名称: single_transformer_blocks.13.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1020. 模块名称: single_transformer_blocks.13.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1021. 模块名称: single_transformer_blocks.13.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1022. 模块名称: single_transformer_blocks.13.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1023. 模块名称: single_transformer_blocks.13.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1024. 模块名称: single_transformer_blocks.13.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1025. 模块名称: single_transformer_blocks.13.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1026. 模块名称: single_transformer_blocks.13.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1027. 模块名称: single_transformer_blocks.13.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1028. 模块名称: single_transformer_blocks.13.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1029. 模块名称: single_transformer_blocks.13.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1030. 模块名称: single_transformer_blocks.13.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1031. 模块名称: single_transformer_blocks.14
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1032. 模块名称: single_transformer_blocks.14.attn
+      类型: Attention
+      参数形状: 无参数
+
+1033. 模块名称: single_transformer_blocks.14.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1034. 模块名称: single_transformer_blocks.14.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1035. 模块名称: single_transformer_blocks.14.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1036. 模块名称: single_transformer_blocks.14.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1037. 模块名称: single_transformer_blocks.14.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1038. 模块名称: single_transformer_blocks.14.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1039. 模块名称: single_transformer_blocks.14.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1040. 模块名称: single_transformer_blocks.14.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1041. 模块名称: single_transformer_blocks.14.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1042. 模块名称: single_transformer_blocks.14.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1043. 模块名称: single_transformer_blocks.14.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1044. 模块名称: single_transformer_blocks.14.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1045. 模块名称: single_transformer_blocks.15
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1046. 模块名称: single_transformer_blocks.15.attn
+      类型: Attention
+      参数形状: 无参数
+
+1047. 模块名称: single_transformer_blocks.15.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1048. 模块名称: single_transformer_blocks.15.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1049. 模块名称: single_transformer_blocks.15.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1050. 模块名称: single_transformer_blocks.15.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1051. 模块名称: single_transformer_blocks.15.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1052. 模块名称: single_transformer_blocks.15.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1053. 模块名称: single_transformer_blocks.15.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1054. 模块名称: single_transformer_blocks.15.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1055. 模块名称: single_transformer_blocks.15.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1056. 模块名称: single_transformer_blocks.15.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1057. 模块名称: single_transformer_blocks.15.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1058. 模块名称: single_transformer_blocks.15.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1059. 模块名称: single_transformer_blocks.16
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1060. 模块名称: single_transformer_blocks.16.attn
+      类型: Attention
+      参数形状: 无参数
+
+1061. 模块名称: single_transformer_blocks.16.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1062. 模块名称: single_transformer_blocks.16.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1063. 模块名称: single_transformer_blocks.16.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1064. 模块名称: single_transformer_blocks.16.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1065. 模块名称: single_transformer_blocks.16.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1066. 模块名称: single_transformer_blocks.16.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1067. 模块名称: single_transformer_blocks.16.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1068. 模块名称: single_transformer_blocks.16.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1069. 模块名称: single_transformer_blocks.16.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1070. 模块名称: single_transformer_blocks.16.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1071. 模块名称: single_transformer_blocks.16.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1072. 模块名称: single_transformer_blocks.16.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1073. 模块名称: single_transformer_blocks.17
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1074. 模块名称: single_transformer_blocks.17.attn
+      类型: Attention
+      参数形状: 无参数
+
+1075. 模块名称: single_transformer_blocks.17.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1076. 模块名称: single_transformer_blocks.17.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1077. 模块名称: single_transformer_blocks.17.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1078. 模块名称: single_transformer_blocks.17.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1079. 模块名称: single_transformer_blocks.17.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1080. 模块名称: single_transformer_blocks.17.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1081. 模块名称: single_transformer_blocks.17.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1082. 模块名称: single_transformer_blocks.17.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1083. 模块名称: single_transformer_blocks.17.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1084. 模块名称: single_transformer_blocks.17.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1085. 模块名称: single_transformer_blocks.17.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1086. 模块名称: single_transformer_blocks.17.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1087. 模块名称: single_transformer_blocks.18
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1088. 模块名称: single_transformer_blocks.18.attn
+      类型: Attention
+      参数形状: 无参数
+
+1089. 模块名称: single_transformer_blocks.18.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1090. 模块名称: single_transformer_blocks.18.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1091. 模块名称: single_transformer_blocks.18.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1092. 模块名称: single_transformer_blocks.18.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1093. 模块名称: single_transformer_blocks.18.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1094. 模块名称: single_transformer_blocks.18.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1095. 模块名称: single_transformer_blocks.18.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1096. 模块名称: single_transformer_blocks.18.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1097. 模块名称: single_transformer_blocks.18.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1098. 模块名称: single_transformer_blocks.18.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1099. 模块名称: single_transformer_blocks.18.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1100. 模块名称: single_transformer_blocks.18.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1101. 模块名称: single_transformer_blocks.19
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1102. 模块名称: single_transformer_blocks.19.attn
+      类型: Attention
+      参数形状: 无参数
+
+1103. 模块名称: single_transformer_blocks.19.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1104. 模块名称: single_transformer_blocks.19.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1105. 模块名称: single_transformer_blocks.19.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1106. 模块名称: single_transformer_blocks.19.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1107. 模块名称: single_transformer_blocks.19.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1108. 模块名称: single_transformer_blocks.19.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1109. 模块名称: single_transformer_blocks.19.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1110. 模块名称: single_transformer_blocks.19.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1111. 模块名称: single_transformer_blocks.19.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1112. 模块名称: single_transformer_blocks.19.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1113. 模块名称: single_transformer_blocks.19.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1114. 模块名称: single_transformer_blocks.19.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1115. 模块名称: single_transformer_blocks.20
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1116. 模块名称: single_transformer_blocks.20.attn
+      类型: Attention
+      参数形状: 无参数
+
+1117. 模块名称: single_transformer_blocks.20.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1118. 模块名称: single_transformer_blocks.20.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1119. 模块名称: single_transformer_blocks.20.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1120. 模块名称: single_transformer_blocks.20.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1121. 模块名称: single_transformer_blocks.20.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1122. 模块名称: single_transformer_blocks.20.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1123. 模块名称: single_transformer_blocks.20.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1124. 模块名称: single_transformer_blocks.20.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1125. 模块名称: single_transformer_blocks.20.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1126. 模块名称: single_transformer_blocks.20.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1127. 模块名称: single_transformer_blocks.20.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1128. 模块名称: single_transformer_blocks.20.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1129. 模块名称: single_transformer_blocks.21
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1130. 模块名称: single_transformer_blocks.21.attn
+      类型: Attention
+      参数形状: 无参数
+
+1131. 模块名称: single_transformer_blocks.21.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1132. 模块名称: single_transformer_blocks.21.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1133. 模块名称: single_transformer_blocks.21.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1134. 模块名称: single_transformer_blocks.21.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1135. 模块名称: single_transformer_blocks.21.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1136. 模块名称: single_transformer_blocks.21.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1137. 模块名称: single_transformer_blocks.21.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1138. 模块名称: single_transformer_blocks.21.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1139. 模块名称: single_transformer_blocks.21.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1140. 模块名称: single_transformer_blocks.21.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1141. 模块名称: single_transformer_blocks.21.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1142. 模块名称: single_transformer_blocks.21.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1143. 模块名称: single_transformer_blocks.22
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1144. 模块名称: single_transformer_blocks.22.attn
+      类型: Attention
+      参数形状: 无参数
+
+1145. 模块名称: single_transformer_blocks.22.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1146. 模块名称: single_transformer_blocks.22.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1147. 模块名称: single_transformer_blocks.22.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1148. 模块名称: single_transformer_blocks.22.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1149. 模块名称: single_transformer_blocks.22.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1150. 模块名称: single_transformer_blocks.22.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1151. 模块名称: single_transformer_blocks.22.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1152. 模块名称: single_transformer_blocks.22.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1153. 模块名称: single_transformer_blocks.22.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1154. 模块名称: single_transformer_blocks.22.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1155. 模块名称: single_transformer_blocks.22.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1156. 模块名称: single_transformer_blocks.22.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1157. 模块名称: single_transformer_blocks.23
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1158. 模块名称: single_transformer_blocks.23.attn
+      类型: Attention
+      参数形状: 无参数
+
+1159. 模块名称: single_transformer_blocks.23.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1160. 模块名称: single_transformer_blocks.23.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1161. 模块名称: single_transformer_blocks.23.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1162. 模块名称: single_transformer_blocks.23.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1163. 模块名称: single_transformer_blocks.23.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1164. 模块名称: single_transformer_blocks.23.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1165. 模块名称: single_transformer_blocks.23.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1166. 模块名称: single_transformer_blocks.23.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1167. 模块名称: single_transformer_blocks.23.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1168. 模块名称: single_transformer_blocks.23.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1169. 模块名称: single_transformer_blocks.23.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1170. 模块名称: single_transformer_blocks.23.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1171. 模块名称: single_transformer_blocks.24
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1172. 模块名称: single_transformer_blocks.24.attn
+      类型: Attention
+      参数形状: 无参数
+
+1173. 模块名称: single_transformer_blocks.24.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1174. 模块名称: single_transformer_blocks.24.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1175. 模块名称: single_transformer_blocks.24.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1176. 模块名称: single_transformer_blocks.24.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1177. 模块名称: single_transformer_blocks.24.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1178. 模块名称: single_transformer_blocks.24.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1179. 模块名称: single_transformer_blocks.24.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1180. 模块名称: single_transformer_blocks.24.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1181. 模块名称: single_transformer_blocks.24.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1182. 模块名称: single_transformer_blocks.24.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1183. 模块名称: single_transformer_blocks.24.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1184. 模块名称: single_transformer_blocks.24.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1185. 模块名称: single_transformer_blocks.25
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1186. 模块名称: single_transformer_blocks.25.attn
+      类型: Attention
+      参数形状: 无参数
+
+1187. 模块名称: single_transformer_blocks.25.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1188. 模块名称: single_transformer_blocks.25.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1189. 模块名称: single_transformer_blocks.25.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1190. 模块名称: single_transformer_blocks.25.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1191. 模块名称: single_transformer_blocks.25.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1192. 模块名称: single_transformer_blocks.25.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1193. 模块名称: single_transformer_blocks.25.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1194. 模块名称: single_transformer_blocks.25.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1195. 模块名称: single_transformer_blocks.25.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1196. 模块名称: single_transformer_blocks.25.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1197. 模块名称: single_transformer_blocks.25.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1198. 模块名称: single_transformer_blocks.25.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1199. 模块名称: single_transformer_blocks.26
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1200. 模块名称: single_transformer_blocks.26.attn
+      类型: Attention
+      参数形状: 无参数
+
+1201. 模块名称: single_transformer_blocks.26.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1202. 模块名称: single_transformer_blocks.26.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1203. 模块名称: single_transformer_blocks.26.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1204. 模块名称: single_transformer_blocks.26.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1205. 模块名称: single_transformer_blocks.26.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1206. 模块名称: single_transformer_blocks.26.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1207. 模块名称: single_transformer_blocks.26.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1208. 模块名称: single_transformer_blocks.26.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1209. 模块名称: single_transformer_blocks.26.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1210. 模块名称: single_transformer_blocks.26.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1211. 模块名称: single_transformer_blocks.26.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1212. 模块名称: single_transformer_blocks.26.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1213. 模块名称: single_transformer_blocks.27
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1214. 模块名称: single_transformer_blocks.27.attn
+      类型: Attention
+      参数形状: 无参数
+
+1215. 模块名称: single_transformer_blocks.27.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1216. 模块名称: single_transformer_blocks.27.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1217. 模块名称: single_transformer_blocks.27.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1218. 模块名称: single_transformer_blocks.27.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1219. 模块名称: single_transformer_blocks.27.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1220. 模块名称: single_transformer_blocks.27.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1221. 模块名称: single_transformer_blocks.27.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1222. 模块名称: single_transformer_blocks.27.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1223. 模块名称: single_transformer_blocks.27.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1224. 模块名称: single_transformer_blocks.27.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1225. 模块名称: single_transformer_blocks.27.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1226. 模块名称: single_transformer_blocks.27.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1227. 模块名称: single_transformer_blocks.28
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1228. 模块名称: single_transformer_blocks.28.attn
+      类型: Attention
+      参数形状: 无参数
+
+1229. 模块名称: single_transformer_blocks.28.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1230. 模块名称: single_transformer_blocks.28.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1231. 模块名称: single_transformer_blocks.28.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1232. 模块名称: single_transformer_blocks.28.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1233. 模块名称: single_transformer_blocks.28.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1234. 模块名称: single_transformer_blocks.28.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1235. 模块名称: single_transformer_blocks.28.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1236. 模块名称: single_transformer_blocks.28.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1237. 模块名称: single_transformer_blocks.28.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1238. 模块名称: single_transformer_blocks.28.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1239. 模块名称: single_transformer_blocks.28.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1240. 模块名称: single_transformer_blocks.28.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1241. 模块名称: single_transformer_blocks.29
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1242. 模块名称: single_transformer_blocks.29.attn
+      类型: Attention
+      参数形状: 无参数
+
+1243. 模块名称: single_transformer_blocks.29.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1244. 模块名称: single_transformer_blocks.29.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1245. 模块名称: single_transformer_blocks.29.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1246. 模块名称: single_transformer_blocks.29.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1247. 模块名称: single_transformer_blocks.29.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1248. 模块名称: single_transformer_blocks.29.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1249. 模块名称: single_transformer_blocks.29.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1250. 模块名称: single_transformer_blocks.29.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1251. 模块名称: single_transformer_blocks.29.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1252. 模块名称: single_transformer_blocks.29.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1253. 模块名称: single_transformer_blocks.29.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1254. 模块名称: single_transformer_blocks.29.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1255. 模块名称: single_transformer_blocks.30
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1256. 模块名称: single_transformer_blocks.30.attn
+      类型: Attention
+      参数形状: 无参数
+
+1257. 模块名称: single_transformer_blocks.30.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1258. 模块名称: single_transformer_blocks.30.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1259. 模块名称: single_transformer_blocks.30.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1260. 模块名称: single_transformer_blocks.30.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1261. 模块名称: single_transformer_blocks.30.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1262. 模块名称: single_transformer_blocks.30.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1263. 模块名称: single_transformer_blocks.30.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1264. 模块名称: single_transformer_blocks.30.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1265. 模块名称: single_transformer_blocks.30.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1266. 模块名称: single_transformer_blocks.30.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1267. 模块名称: single_transformer_blocks.30.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1268. 模块名称: single_transformer_blocks.30.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1269. 模块名称: single_transformer_blocks.31
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1270. 模块名称: single_transformer_blocks.31.attn
+      类型: Attention
+      参数形状: 无参数
+
+1271. 模块名称: single_transformer_blocks.31.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1272. 模块名称: single_transformer_blocks.31.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1273. 模块名称: single_transformer_blocks.31.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1274. 模块名称: single_transformer_blocks.31.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1275. 模块名称: single_transformer_blocks.31.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1276. 模块名称: single_transformer_blocks.31.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1277. 模块名称: single_transformer_blocks.31.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1278. 模块名称: single_transformer_blocks.31.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1279. 模块名称: single_transformer_blocks.31.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1280. 模块名称: single_transformer_blocks.31.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1281. 模块名称: single_transformer_blocks.31.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1282. 模块名称: single_transformer_blocks.31.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1283. 模块名称: single_transformer_blocks.32
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1284. 模块名称: single_transformer_blocks.32.attn
+      类型: Attention
+      参数形状: 无参数
+
+1285. 模块名称: single_transformer_blocks.32.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1286. 模块名称: single_transformer_blocks.32.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1287. 模块名称: single_transformer_blocks.32.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1288. 模块名称: single_transformer_blocks.32.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1289. 模块名称: single_transformer_blocks.32.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1290. 模块名称: single_transformer_blocks.32.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1291. 模块名称: single_transformer_blocks.32.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1292. 模块名称: single_transformer_blocks.32.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1293. 模块名称: single_transformer_blocks.32.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1294. 模块名称: single_transformer_blocks.32.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1295. 模块名称: single_transformer_blocks.32.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1296. 模块名称: single_transformer_blocks.32.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1297. 模块名称: single_transformer_blocks.33
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1298. 模块名称: single_transformer_blocks.33.attn
+      类型: Attention
+      参数形状: 无参数
+
+1299. 模块名称: single_transformer_blocks.33.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1300. 模块名称: single_transformer_blocks.33.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1301. 模块名称: single_transformer_blocks.33.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1302. 模块名称: single_transformer_blocks.33.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1303. 模块名称: single_transformer_blocks.33.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1304. 模块名称: single_transformer_blocks.33.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1305. 模块名称: single_transformer_blocks.33.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1306. 模块名称: single_transformer_blocks.33.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1307. 模块名称: single_transformer_blocks.33.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1308. 模块名称: single_transformer_blocks.33.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1309. 模块名称: single_transformer_blocks.33.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1310. 模块名称: single_transformer_blocks.33.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1311. 模块名称: single_transformer_blocks.34
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1312. 模块名称: single_transformer_blocks.34.attn
+      类型: Attention
+      参数形状: 无参数
+
+1313. 模块名称: single_transformer_blocks.34.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1314. 模块名称: single_transformer_blocks.34.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1315. 模块名称: single_transformer_blocks.34.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1316. 模块名称: single_transformer_blocks.34.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1317. 模块名称: single_transformer_blocks.34.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1318. 模块名称: single_transformer_blocks.34.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1319. 模块名称: single_transformer_blocks.34.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1320. 模块名称: single_transformer_blocks.34.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1321. 模块名称: single_transformer_blocks.34.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1322. 模块名称: single_transformer_blocks.34.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1323. 模块名称: single_transformer_blocks.34.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1324. 模块名称: single_transformer_blocks.34.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1325. 模块名称: single_transformer_blocks.35
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1326. 模块名称: single_transformer_blocks.35.attn
+      类型: Attention
+      参数形状: 无参数
+
+1327. 模块名称: single_transformer_blocks.35.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1328. 模块名称: single_transformer_blocks.35.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1329. 模块名称: single_transformer_blocks.35.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1330. 模块名称: single_transformer_blocks.35.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1331. 模块名称: single_transformer_blocks.35.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1332. 模块名称: single_transformer_blocks.35.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1333. 模块名称: single_transformer_blocks.35.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1334. 模块名称: single_transformer_blocks.35.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1335. 模块名称: single_transformer_blocks.35.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1336. 模块名称: single_transformer_blocks.35.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1337. 模块名称: single_transformer_blocks.35.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1338. 模块名称: single_transformer_blocks.35.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1339. 模块名称: single_transformer_blocks.36
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1340. 模块名称: single_transformer_blocks.36.attn
+      类型: Attention
+      参数形状: 无参数
+
+1341. 模块名称: single_transformer_blocks.36.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1342. 模块名称: single_transformer_blocks.36.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1343. 模块名称: single_transformer_blocks.36.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1344. 模块名称: single_transformer_blocks.36.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1345. 模块名称: single_transformer_blocks.36.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1346. 模块名称: single_transformer_blocks.36.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1347. 模块名称: single_transformer_blocks.36.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1348. 模块名称: single_transformer_blocks.36.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1349. 模块名称: single_transformer_blocks.36.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1350. 模块名称: single_transformer_blocks.36.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1351. 模块名称: single_transformer_blocks.36.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1352. 模块名称: single_transformer_blocks.36.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1353. 模块名称: single_transformer_blocks.37
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1354. 模块名称: single_transformer_blocks.37.attn
+      类型: Attention
+      参数形状: 无参数
+
+1355. 模块名称: single_transformer_blocks.37.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1356. 模块名称: single_transformer_blocks.37.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1357. 模块名称: single_transformer_blocks.37.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1358. 模块名称: single_transformer_blocks.37.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1359. 模块名称: single_transformer_blocks.37.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1360. 模块名称: single_transformer_blocks.37.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1361. 模块名称: single_transformer_blocks.37.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1362. 模块名称: single_transformer_blocks.37.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1363. 模块名称: single_transformer_blocks.37.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1364. 模块名称: single_transformer_blocks.37.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1365. 模块名称: single_transformer_blocks.37.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1366. 模块名称: single_transformer_blocks.37.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1367. 模块名称: single_transformer_blocks.38
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1368. 模块名称: single_transformer_blocks.38.attn
+      类型: Attention
+      参数形状: 无参数
+
+1369. 模块名称: single_transformer_blocks.38.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1370. 模块名称: single_transformer_blocks.38.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1371. 模块名称: single_transformer_blocks.38.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1372. 模块名称: single_transformer_blocks.38.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1373. 模块名称: single_transformer_blocks.38.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1374. 模块名称: single_transformer_blocks.38.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1375. 模块名称: single_transformer_blocks.38.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1376. 模块名称: single_transformer_blocks.38.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1377. 模块名称: single_transformer_blocks.38.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1378. 模块名称: single_transformer_blocks.38.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1379. 模块名称: single_transformer_blocks.38.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1380. 模块名称: single_transformer_blocks.38.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1381. 模块名称: single_transformer_blocks.39
+      类型: HunyuanVideoSingleTransformerBlock
+      参数形状: 无参数
+
+1382. 模块名称: single_transformer_blocks.39.attn
+      类型: Attention
+      参数形状: 无参数
+
+1383. 模块名称: single_transformer_blocks.39.attn.norm_q
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1384. 模块名称: single_transformer_blocks.39.attn.norm_k
+      类型: RMSNormFramePack
+      参数信息:
+    参数 1: weight - [128]
+      总参数数量: 128
+
+1385. 模块名称: single_transformer_blocks.39.attn.to_q
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1386. 模块名称: single_transformer_blocks.39.attn.to_k
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1387. 模块名称: single_transformer_blocks.39.attn.to_v
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 3072]
+    参数 2: bias - [3072]
+      总参数数量: 9,440,256
+
+1388. 模块名称: single_transformer_blocks.39.norm
+      类型: AdaLayerNormZeroSingle
+      参数形状: 无参数
+
+1389. 模块名称: single_transformer_blocks.39.norm.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1390. 模块名称: single_transformer_blocks.39.norm.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 3072]
+    参数 2: bias - [9216]
+      总参数数量: 28,320,768
+
+1391. 模块名称: single_transformer_blocks.39.norm.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1392. 模块名称: single_transformer_blocks.39.proj_mlp
+      类型: Linear
+      参数信息:
+    参数 1: weight - [12288, 3072]
+    参数 2: bias - [12288]
+      总参数数量: 37,761,024
+
+1393. 模块名称: single_transformer_blocks.39.act_mlp
+      类型: GELU
+      参数形状: 无参数
+
+1394. 模块名称: single_transformer_blocks.39.proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 15360]
+    参数 2: bias - [3072]
+      总参数数量: 47,188,992
+
+1395. 模块名称: norm_out
+      类型: AdaLayerNormContinuous
+      参数形状: 无参数
+
+1396. 模块名称: norm_out.silu
+      类型: SiLU
+      参数形状: 无参数
+
+1397. 模块名称: norm_out.linear
+      类型: Linear
+      参数信息:
+    参数 1: weight - [6144, 3072]
+    参数 2: bias - [6144]
+      总参数数量: 18,880,512
+
+1398. 模块名称: norm_out.norm
+      类型: LayerNormFramePack
+      参数形状: 无参数
+
+1399. 模块名称: proj_out
+      类型: Linear
+      参数信息:
+    参数 1: weight - [64, 3072]
+    参数 2: bias - [64]
+      总参数数量: 196,672
+
+1400. 模块名称: image_projection
+      类型: ClipVisionProjection
+      参数形状: 无参数
+
+1401. 模块名称: image_projection.up
+      类型: Linear
+      参数信息:
+    参数 1: weight - [9216, 1152]
+    参数 2: bias - [9216]
+      总参数数量: 10,626,048
+
+1402. 模块名称: image_projection.down
+      类型: Linear
+      参数信息:
+    参数 1: weight - [3072, 9216]
+    参数 2: bias - [3072]
+      总参数数量: 28,314,624
+
+1403. 模块名称: clean_x_embedder
+      类型: HunyuanVideoPatchEmbedForCleanLatents
+      参数形状: 无参数
+
+1404. 模块名称: clean_x_embedder.proj
+      类型: Conv3d
+      参数信息:
+    参数 1: weight - [3072, 16, 1, 2, 2]
+    参数 2: bias - [3072]
+      总参数数量: 199,680
+
+1405. 模块名称: clean_x_embedder.proj_2x
+      类型: Conv3d
+      参数信息:
+    参数 1: weight - [3072, 16, 2, 4, 4]
+    参数 2: bias - [3072]
+      总参数数量: 1,575,936
+
+1406. 模块名称: clean_x_embedder.proj_4x
+      类型: Conv3d
+      参数信息:
+    参数 1: weight - [3072, 16, 4, 8, 8]
+    参数 2: bias - [3072]
+      总参数数量: 12,585,984
+
+================================================================================
+模型总结:
+总模块数量: 1,406
+总参数数量: 12,874,314,816
+可训练参数: 12,874,314,816
+不可训练参数: 0

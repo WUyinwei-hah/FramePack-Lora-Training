@@ -4,6 +4,8 @@ from copy import deepcopy
 
 import torch
 import torch.nn as nn
+
+__all__ = ["TextEncoder", "TextEncoderModelOutput", "load_text_encoder", "load_tokenizer"]
 from transformers import (
     CLIPTextModel,
     CLIPTokenizer,
@@ -331,9 +333,10 @@ class TextEncoder(nn.Module):
             outputs = self.model(
                 input_ids=batch_encoding["input_ids"].to(device),
                 attention_mask=attention_mask,
-                output_hidden_states=output_hidden_states
+                output_hidden_states=True
                 or hidden_state_skip_layer is not None,
             )
+            # llama_vec = outputs.hidden_states[-3][:, crop_start:llama_attention_length]
             if hidden_state_skip_layer is not None:
                 last_hidden_state = outputs.hidden_states[
                     -(hidden_state_skip_layer + 1)

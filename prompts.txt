@@ -1,0 +1,10 @@
+a cartoon character sits on a toilet --i /project/llmsvgen/yinwei/musubi-tuner/TEST_DATASET_tiny_5_8s/01.jpg --f 5
+The parrot squawks repeatedly. --i /project/llmsvgen/yinwei/musubi-tuner/TEST_DATASET_tiny_5_8s/02.jpg --f 8
+The green dinosaur moves around and stomps its feet. --i /project/llmsvgen/yinwei/musubi-tuner/TEST_DATASET_tiny_5_8s/03.jpg --f 6
+The dinosaur moves its feet and stomps, creating dust. --i /project/llmsvgen/yinwei/musubi-tuner/TEST_DATASET_tiny_5_8s/04.jpg --f 6
+A girl pets a sheep. --i /project/llmsvgen/yinwei/musubi-tuner/TEST_DATASET_tiny_5_8s/05.jpg --f 7
+A character interacts with the sheep. --i /project/llmsvgen/yinwei/musubi-tuner/TEST_DATASET_tiny_5_8s/06.jpg --f 7
+The dinosaur moves its feet. The dinosaur stomps its feet. --i /project/llmsvgen/yinwei/musubi-tuner/TEST_DATASET_tiny_5_8s/07.jpg --f 6
+A cartoon spider climbs up the water spout, climbs up the side of the house towards a window, and is washed out by rain. --i /project/llmsvgen/yinwei/musubi-tuner/TEST_DATASET_tiny_5_8s/08.jpg --f 6
+A hand moves an object slightly. --i /project/llmsvgen/yinwei/musubi-tuner/TEST_DATASET_tiny_5_8s/09.jpg --f 5
+The parrot squawks or calls out. --i /project/llmsvgen/yinwei/musubi-tuner/TEST_DATASET_tiny_5_8s/10.jpg --f 8

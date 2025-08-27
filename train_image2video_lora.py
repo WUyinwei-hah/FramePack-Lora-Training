@@ -521,6 +521,19 @@ def main(args):
         iters_per_epoch = 0
 
     params_count = model.params_count()
+    
+    # Save all module names to a text file
+    module_names = []
+    for name, module in model.named_modules():
+        module_names.append(f"{name}: {type(module).__name__}")
+    
+    with open("model_module_names.txt", "w", encoding="utf-8") as f:
+        f.write("All Model Module Names:\n")
+        f.write("=" * 50 + "\n")
+        for module_name in module_names:
+            f.write(module_name + "\n")
+    
+    logger.info(f"Model module names saved to model_module_names.txt (total: {len(module_names)} modules)")
     logger.info("****************************** Running training ******************************")
     logger.info(f"  Number GPUs:               {world_size}")
     logger.info(f"  Training video samples(total):   {num_video_samples:,}")
@@ -783,4 +796,10 @@ def main(args):
 
 
 if __name__ == "__main__":
+    # from PIL import Image
+    # import debugpy
+    # debugpy.listen(("0.0.0.0", 5667))
+    # print("⏳ Waiting for debugger to attach...")
+    # debugpy.wait_for_client()
+    # print("✅ Debugger is attached!")
     main(parse_args(mode="train"))

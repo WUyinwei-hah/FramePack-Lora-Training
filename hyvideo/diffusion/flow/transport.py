@@ -160,13 +160,80 @@ class Transport:
         else:
             return t * self.training_timesteps
 
+    def training_losses_fp(self, model, x1, model_kwargs=None, batch=None, args=None):
+
+        self.shift = self.video_shift
+        if model_kwargs == None:
+            model_kwargs = {}
+        # x0是噪音，x1是数据
+        t, x0, x1 = self.sample(x1)
+        t, xt, ut = self.path_sampler.plan(t, x0, x1)
+        input_t = self.get_model_t(t)
+
+        guidance_expand = (
+            th.tensor(
+                [args.embedded_cfg_scale] * x1.shape[0],
+                dtype=th.float32,
+                device=x1.device,
+            ).to(PRECISION_TO_TYPE[args.precision])
+            * 1000.0
+            if args.embedded_cfg_scale is not None
+            else None
+        )
+        model_kwargs["guidance"] = guidance_expand
+
+        # model_output = model(xt, input_t, **model_kwargs)['x']
+        media, framepack_output, *batch_args = batch
+        
+        model_pred = model(
+                hidden_states=xt,
+                timestep=input_t,
+                encoder_hidden_states=model_kwargs["text_states"].to(device=x1.device),
+                encoder_attention_mask=model_kwargs["text_mask"].to(device=x1.device),
+                pooled_projections=model_kwargs["text_states_2"].to(device=x1.device),
+                guidance=guidance_expand,
+                latent_indices=framepack_output["latent_indices"].to(device=x1.device),
+                clean_latents=framepack_output["clean_latents"].to(device=x1.device),
+                clean_latent_indices=framepack_output["clean_latent_indices"].to(device=x1.device),
+                clean_latents_2x=framepack_output["clean_latents_2x"].to(device=x1.device),
+                clean_latent_2x_indices=framepack_output["clean_latent_2x_indices"].to(device=x1.device),
+                clean_latents_4x=framepack_output["clean_latents_4x"].to(device=x1.device),
+                clean_latent_4x_indices=framepack_output["clean_latent_4x_indices"].to(device=x1.device),
+                image_embeddings=framepack_output["image_embeddings"].to(device=x1.device),
+                return_dict=False,
+            )
+        model_pred = model_pred[0]
+
+
+        terms = {}
+        if self.model_type == ModelType.VELOCITY:
+            terms["loss"] = mean_flat(((model_pred - ut) ** 2))
+        else:
+            _, drift_var = self.path_sampler.compute_drift(xt, t)
+            sigma_t, _ = self.path_sampler.compute_sigma_t(path.expand_t_like_x(t, xt))
+            if self.loss_type in [WeightType.VELOCITY]:
+                weight = (drift_var / sigma_t) ** 2
+            elif self.loss_type in [WeightType.LIKELIHOOD]:
+                weight = drift_var / (sigma_t ** 2)
+            elif self.loss_type in [WeightType.NONE]:
+                weight = 1
+            else:
+                raise NotImplementedError()
+
+            if self.model_type == ModelType.NOISE:
+                terms['loss'] = mean_flat(weight * ((model_pred - x0) ** 2))
+            else:
+                terms['loss'] = mean_flat(weight * ((model_pred * sigma_t + x0) ** 2))
+
+        return model_pred, terms
+
     def training_losses(self, model, x1, model_kwargs=None, timestep=None, n_tokens=None,
                         i2v_mode=False, cond_latents=None, args=None):
 
         self.shift = self.video_shift
         if model_kwargs == None:
             model_kwargs = {}
-
+        # x0是噪音，x1是数据
         t, x0, x1 = self.sample(x1, n_tokens)
         if timestep is not None:
             t = th.ones_like(t) * timestep

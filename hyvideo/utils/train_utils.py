@@ -97,7 +97,7 @@ def get_cond_latents(args, latents, vae):
     )
     first_images_pixel_values = [image_transform(image) for image in first_images]
     first_images_pixel_values = (
-        torch.cat(first_images_pixel_values).unsqueeze(0).unsqueeze(2).to(vae.device)
+        torch.stack(first_images_pixel_values).unsqueeze(2).to(vae.device)
     )
 
     vae_dtype = PRECISION_TO_TYPE[args.vae_precision]
@@ -301,7 +301,8 @@ def prepare_model_inputs(
         raise ValueError(
             f"Only support media/latent with shape (b, c, h, w) or (b, c, f, h, w), but got {media.shape} {latents.shape}."
         )
-
+    print("latents.shape", latents.shape)
+    # print(latents.shape)
     cond_latents = get_cond_latents(args, latents, vae)
     is_uncond = (
         torch.tensor(1).to(torch.int64)
@@ -354,6 +355,92 @@ def prepare_model_inputs(
     )
 
     return latents, model_kwargs, freqs_cos.shape[0], cond_latents
+
+
+def prepare_model_inputs_framepack(
+    args,
+    batch: tuple,
+    device: Union[int, str],
+    model,
+    vae_scaling_factor,
+    text_encoder,
+    text_encoder_2=None,
+    rope_theta_rescale_factor: Union[float, List[float]] = 1.0,
+    rope_interpolation_factor: Union[float, List[float]] = 1.0,
+):
+    media, framepack_output, *batch_args = batch
+    if len(batch_args) == 3:
+        text_ids, text_mask, kwargs = batch_args
+        text_ids_2, text_mask_2 = None, None
+    elif len(batch_args) == 5:
+        text_ids, text_mask, text_ids_2, text_mask_2, kwargs = batch_args
+    else:
+        raise ValueError(f"Unexpected batch_args.")
+    data_type = kwargs["type"][0]
+
+    # Extract latents from framepack_output
+    latents = framepack_output['latent']
+
+    # Move batch to device
+    media = media.to(device)
+    latents = latents.to(device)
+    text_ids = text_ids.to(device)
+    text_mask = text_mask.to(device)
+
+    # VAE offload: Since vae_scaling_factor is pre-computed and passed as parameter,
+    # we don't need to move VAE to GPU for this operation. The VAE can remain on CPU
+    # to save GPU memory. If VAE is needed later for other operations, it should be
+    # moved to GPU at that time.
+    latents = (
+            latents * vae_scaling_factor
+        )
+    print("latents.shape", latents.shape)
+    # print(latents.shape)
+    # semantic_images = get_cond_images(args, latents, vae, is_uncond=is_uncond)
+
+    # ======================================== Encode text ======================================
+    # Autocast is handled by text_encoder itself.
+    # Whether to apply text_mask is determined by args.use_attention_mask.
+    text_outputs = text_encoder.encode(
+        {"input_ids": text_ids, "attention_mask": text_mask},
+        data_type=batch_args[-1]["type"][0]
+    )
+    text_states = text_outputs.hidden_state
+    text_mask = text_outputs.attention_mask
+    text_states_2 = (
+        text_encoder_2.encode(
+            {"input_ids": text_ids_2, "attention_mask": text_mask_2},
+            data_type=data_type,
+        ).hidden_state
+        if text_encoder_2 is not None
+        else None
+    )
+
+    # ======================================== Build RoPE ======================================
+    # target_ndim = 3  # n-d RoPE
+    # ndim = len(latents.shape) - 2
+    # latents_size = list(latents.shape[-ndim:])
+    # freqs_cos, freqs_sin = get_rope_freq_from_size(
+    #     args,
+    #     model,
+    #     latents_size,
+    #     ndim,
+    #     target_ndim,
+    #     rope_theta_rescale_factor=rope_theta_rescale_factor,
+    #     rope_interpolation_factor=rope_interpolation_factor,
+    # )
+
+    # ===================================== Pack model kwargs ==================================
+    model_kwargs = dict(
+        text_states=text_states,  # [b, 256, 4096]
+        text_mask=text_mask,  # [b, 256]
+        text_states_2=text_states_2,  # [b, 768]
+        # freqs_cos=freqs_cos,  # [seqlen, head_dim]
+        # freqs_sin=freqs_sin,  # [seqlen, head_dim]
+        return_dict=True,
+    )
+
+    return latents, model_kwargs
 
 
 def format_params(params):

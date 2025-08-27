@@ -160,3 +160,8 @@ ckpts/hunyuan-video-t2v-720p
 ckpts/hunyuan-video-t2v-720p/vae
 ckpts/hunyuan-video-t2v-720p/transformers
 models/*
+log*
+batch_results
+result*
+train_dataset*
+!train_dataset_fp_1samples

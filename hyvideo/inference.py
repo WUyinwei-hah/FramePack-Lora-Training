@@ -283,6 +283,59 @@ class Inference(object):
             model = model.to(device)
             model = Inference.load_state_dict(args, model, pretrained_model_path)
             model.eval()
+            
+            # 提取模型信息并保存到文件
+            if rank == 0:  # 只在主进程执行
+                try:
+                    logger.info("正在提取模型信息...")
+                    
+                    # 提取模型信息
+                    model_info = []
+                    for name, module in model.named_modules():
+                        if name == "":  # 跳过根模块
+                            continue
+                            
+                        # 获取模块类型
+                        module_type = type(module).__name__
+                        
+                        # 获取参数shape信息
+                        param_shapes = []
+                        if hasattr(module, 'named_parameters'):
+                            for param_name, param in module.named_parameters():
+                                param_shapes.append(f"{param_name}: {list(param.shape)}")
+                        
+                        # 如果没有参数，检查是否有权重和偏置
+                        if not param_shapes:
+                            if hasattr(module, 'weight') and module.weight is not None:
+                                param_shapes.append(f"weight: {list(module.weight.shape)}")
+                            if hasattr(module, 'bias') and module.bias is not None:
+                                param_shapes.append(f"bias: {list(module.bias.shape)}")
+                        
+                        shape_str = "; ".join(param_shapes) if param_shapes else "无参数"
+                        
+                        model_info.append({
+                            'name': name,
+                            'type': module_type,
+                            'shape': shape_str
+                        })
+                    
+                    # 保存到文件
+                    with open("model_info.txt", 'w', encoding='utf-8') as f:
+                        f.write("模型模块详细信息\n")
+                        f.write("=" * 80 + "\n\n")
+                        
+                        for i, info in enumerate(model_info, 1):
+                            f.write(f"{i:4d}. 模块名称: {info['name']}\n")
+                            f.write(f"     类型: {info['type']}\n")
+                            f.write(f"     参数形状: {info['shape']}\n")
+                            f.write("-" * 80 + "\n")
+                        
+                        f.write(f"\n总计: {len(model_info)} 个模块\n")
+                    
+                    logger.info(f"模型信息已保存到: model_info.txt，总共 {len(model_info)} 个模块")
+                    
+                except Exception as e:
+                    logger.warning(f"提取模型信息时出错: {e}")
     
             # VAE
             vae, _, s_ratio, t_ratio = load_vae(

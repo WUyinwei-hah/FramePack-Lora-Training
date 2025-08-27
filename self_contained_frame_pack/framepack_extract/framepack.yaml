@@ -1,0 +1,20 @@
+# FramePack Pre-caching Configuration
+vae_path: "/project/llmsvgen/yinwei/musubi-tuner/ckpts/hunyuan-video-t2v-720p/vae"
+image_encoder: "/project/llmsvgen/yinwei/FramePack/VideoTuna-dev/model_cache/models--lllyasviel--flux_redux_bfl/snapshots/45b801affc54ff2af4e5daf1b282e0921901db87/image_encoder/model.safetensors"
+meta_files: "/project/llmsvgen/yinwei/HunyuanVideo-I2V/train_dataset_fp_1samples/meta_file.list"
+video_url_files: "/project/llmsvgen/yinwei/HunyuanVideo-I2V/train_dataset_fp_1samples/meta_file.list"
+output_base_dir: "/project/llmsvgen/yinwei/HunyuanVideo-I2V/train_dataset_fp_1samples/vae_output"
+sample_n_frames: 129
+target_size: 
+  - 480
+  - 480
+latent_window_size: 16
+enable_multi_aspect_ratio: true
+use_stride: true
+batch_size: 1
+vanilla_sampling: false
+one_frame: false
+one_frame_no_2x: false
+one_frame_no_4x: false
+world_size: 1
+master_port: "12355"

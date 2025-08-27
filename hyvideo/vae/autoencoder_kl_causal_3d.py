@@ -284,6 +284,7 @@ class AutoencoderKLCausal3D(ModelMixin, ConfigMixin, FromOriginalVAEMixin):
             encoded_slices = [self.encoder(x_slice) for x_slice in x.split(1)]
             h = torch.cat(encoded_slices)
         else:
+            print(x.shape)
             h = self.encoder(x)
 
         moments = self.quant_conv(h)
